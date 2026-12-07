@@ -36,7 +36,7 @@ boundary check; it can make mistakes. It adds a model call before SQL generation
 For in-scope questions, the server sends the question and database schema to the model to generate a SQL query.
 Broad requests for water projects include sewer and sanitation projects; a specific type can still be requested.
 The server validates the query before executing it. If there are rows, a second model call summarizes them;
-otherwise, the server returns `No matching results found in the database.` without a second model call.
+otherwise, the server returns `The system could not find any matching results.` without a second model call.
 Unanswerable questions and errors are reported separately from empty results. Query responses identify the
 SQLite database and number of rows returned, not the original source documents.
 

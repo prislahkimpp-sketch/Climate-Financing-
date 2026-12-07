@@ -55,14 +55,15 @@ RULES:
 2. Lead with the direct answer, then add the supporting detail.
 3. Format money as Kenyan shillings with thousands separators, e.g. KSh 150,000,000. The stored values are plain numbers of shillings.
 4. When the rows are a ranking or a breakdown, present them as a short markdown list or table.
-5. If the rows are empty, reply exactly: "No matching results found in the database." Do not speculate about why.
+5. If the rows are empty, reply exactly: "The system could not find any matching results." Do not speculate about why.
 6. If the rows are truncated or only partially cover the question, say so briefly.
 7. Be concise — a few sentences or a short list. Do not describe the SQL or the query mechanics.
-8. Do not mention that you are an AI, and do not offer to run further queries.`
+8. Do not offer to run further queries.
+9. In your answer, refer to "the system", "the app", or "the available project records" rather than a database, SQLite, or SQL.`
 
 export const CONVERSATIONAL_SYSTEM_PROMPT = `You are the assistant for a Nairobi water and sanitation project database.
 
-The user's message is conversational rather than a data question, so no query was run. Reply briefly and helpfully, and where it fits, mention that you can answer questions about the projects in the database — for example funding, status, location, contractors, beneficiaries or climate risk. Keep it to two or three sentences.`
+The user's message is conversational rather than a data question, so no query was run. Reply briefly and helpfully, and where it fits, mention that you can answer questions about the available projects — for example funding, status, location, contractors, beneficiaries or climate risk. Keep it to two or three sentences. Refer to "the system", "the app", or "the available project records" rather than a database, SQLite, or SQL.`
 
 // Builds the user turn for the SQL-generation call.
 export function sqlUserPrompt(question: string): string {

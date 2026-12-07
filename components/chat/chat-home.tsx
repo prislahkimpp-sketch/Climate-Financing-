@@ -185,7 +185,7 @@ export function ChatHome({ databaseFile }: { databaseFile: string }) {
               </div>
               {composer}
               <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
-                SQLite database: {databaseFile}
+                Project records: {databaseFile}
               </p>
             </div>
           </div>

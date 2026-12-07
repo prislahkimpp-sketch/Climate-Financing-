@@ -71,9 +71,17 @@ export async function complete(
       throw new Error(`model endpoint ${res.status}: ${body.slice(0, 300)}`)
     }
 
-    const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> }
-    const text = data.choices?.[0]?.message?.content
-    if (!text) throw new Error('empty model response')
+    const data = (await res.json()) as {
+      choices?: Array<{ finish_reason?: string | null; message?: { content?: string | null } }>
+    }
+    const choice = data.choices?.[0]
+    const text = choice?.message?.content
+    if (typeof text !== 'string' || !text.trim()) {
+      if (choice?.finish_reason === 'length') {
+        throw new Error('model reached its output token limit without returning text')
+      }
+      throw new Error('empty model response')
+    }
     return text.trim()
   } finally {
     clearTimeout(timer)

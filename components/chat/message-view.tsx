@@ -197,7 +197,7 @@ export function MessageView({ env, failed }: { env: ChatEnvelope; failed?: boole
   const provenance = env.meta.provenance
   const source = provenance
     ? provenance.sourceKind === 'sqlite'
-      ? `${provenance.rows} query row${provenance.rows === 1 ? '' : 's'} returned · SQLite: ${provenance.files.join(', ')}`
+      ? `${provenance.rows} result row${provenance.rows === 1 ? '' : 's'} · Source: ${provenance.files.join(', ')}`
       : `${provenance.rows} record${provenance.rows === 1 ? '' : 's'} · ${provenance.files.join(', ')}`
     : null
 

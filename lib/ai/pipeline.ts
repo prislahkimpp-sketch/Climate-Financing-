@@ -55,8 +55,8 @@ export interface PipelineResult {
   error?: string
 }
 
-export const NO_DATA_MESSAGE = 'No matching results found in the database.'
-export const UNANSWERABLE_MESSAGE = 'This question cannot be answered using the available database fields.'
+export const NO_DATA_MESSAGE = 'The system could not find any matching results.'
+export const UNANSWERABLE_MESSAGE = 'The system does not have the information needed to answer this question.'
 export const OUT_OF_SCOPE_MESSAGE = 'This app only covers water and sanitation projects in Nairobi County.'
 export const UNCERTAIN_LOCATION_MESSAGE = 'I cannot determine whether that location is in Nairobi County. Please ask again and specify the location and county.'
 
@@ -153,12 +153,12 @@ export async function runPipeline(
         { role: 'system', content: LOCATION_SCOPE_SYSTEM_PROMPT },
         { role: 'user', content: question },
       ],
-      { temperature: 0, maxTokens: 20 }
+      { temperature: 0, maxTokens: 1200 }
     )
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)
     emit('error', message)
-    return { ...empty, error: message, answer: 'I could not check the location. Please try again.' }
+    return { ...empty, error: `Location check: ${message}`, answer: 'I could not check the location. Please try again.' }
   }
 
   if (scope === 'OUT_OF_SCOPE') {
@@ -190,7 +190,7 @@ export async function runPipeline(
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)
     emit('error', message)
-    return { ...empty, error: message, answer: 'I could not generate a query just now. Please try again.' }
+    return { ...empty, error: `SQL generation: ${message}`, answer: 'I could not generate a query just now. Please try again.' }
   }
 
   if (/CANNOT_ANSWER/i.test(rawSql)) {
@@ -273,7 +273,7 @@ export async function runPipeline(
       columns: result.columns,
       rows: result.rows,
       rowCount: result.rowCount,
-      error: message,
+      error: `Result interpretation: ${message}`,
       answer: 'I found the data but could not summarise it. Please try again.',
     }
   }
