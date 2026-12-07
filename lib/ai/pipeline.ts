@@ -2,6 +2,7 @@
 //
 //   question
 //     -> classify (data question or conversational?)
+//     -> check geographic scope using the model
 //     -> model call 1: schema + question -> SQL
 //     -> validate SQL (SELECT-only, known tables/columns, row cap)
 //     -> execute against the read-only SQLite file
@@ -16,6 +17,7 @@ import { complete, modelConfig, streamComplete, type ChatMessage } from './clien
 import {
   CONVERSATIONAL_SYSTEM_PROMPT,
   INTERPRET_SYSTEM_PROMPT,
+  LOCATION_SCOPE_SYSTEM_PROMPT,
   SQL_SYSTEM_PROMPT,
   interpretUserPrompt,
   sqlUserPrompt,
@@ -25,6 +27,7 @@ import { validateSql } from '@/lib/db/validate'
 
 export type Stage =
   | 'classifying'
+  | 'checking_scope'
   | 'generating_sql'
   | 'validating_sql'
   | 'executing_sql'
@@ -52,7 +55,10 @@ export interface PipelineResult {
   error?: string
 }
 
-export const NO_DATA_MESSAGE = 'That data is not available in the database.'
+export const NO_DATA_MESSAGE = 'No matching results found in the database.'
+export const UNANSWERABLE_MESSAGE = 'This question cannot be answered using the available database fields.'
+export const OUT_OF_SCOPE_MESSAGE = 'This app only covers water and sanitation projects in Nairobi County.'
+export const UNCERTAIN_LOCATION_MESSAGE = 'I cannot determine whether that location is in Nairobi County. Please ask again and specify the location and county.'
 
 // Cheap pre-check: greetings and meta questions should not cost a SQL round-trip.
 const CONVERSATIONAL_PATTERNS = [
@@ -65,10 +71,11 @@ const CONVERSATIONAL_PATTERNS = [
 export function isConversational(question: string): boolean {
   const q = question.trim()
   if (q.length === 0) return true
+  const dataWords = /\b(project|projects|fund|funding|budget|amount|cost|spend|status|contractor|location|beneficiar|household|population|water|sewer|sanitation|climate|drought|flood|year|count|how many|total|average|list|show|which|top)\b/i
+  if (dataWords.test(q)) return false
   if (CONVERSATIONAL_PATTERNS.some((re) => re.test(q))) return true
   // A very short message with no data-ish vocabulary is treated as chat.
-  const dataWords = /\b(project|projects|fund|funding|budget|amount|cost|spend|status|contractor|location|beneficiar|household|population|water|sewer|sanitation|climate|drought|flood|year|count|how many|total|average|list|show|which|top)\b/i
-  return q.length < 25 && !dataWords.test(q)
+  return q.length < 25
 }
 
 // Strips markdown fences and stray prose the model may wrap around the SQL.
@@ -136,7 +143,39 @@ export async function runPipeline(
     }
   }
 
-  // ---- model call 1: question -> SQL ------------------------------------
+  // ---- geographic scope -----------------------------------------------
+  emit('checking_scope')
+  let scope: string
+  try {
+    scope = await complete(
+      cfg,
+      [
+        { role: 'system', content: LOCATION_SCOPE_SYSTEM_PROMPT },
+        { role: 'user', content: question },
+      ],
+      { temperature: 0, maxTokens: 20 }
+    )
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    emit('error', message)
+    return { ...empty, error: message, answer: 'I could not check the location. Please try again.' }
+  }
+
+  if (scope === 'OUT_OF_SCOPE') {
+    emit('done', 'outside Nairobi County')
+    return { ...empty, answer: OUT_OF_SCOPE_MESSAGE }
+  }
+  if (scope === 'UNCERTAIN') {
+    emit('done', 'location uncertain')
+    return { ...empty, answer: UNCERTAIN_LOCATION_MESSAGE }
+  }
+  if (scope !== 'IN_SCOPE') {
+    const message = 'Location scope check returned an invalid response.'
+    emit('error', message)
+    return { ...empty, error: message, answer: 'I could not check the location. Please try again.' }
+  }
+
+  // ---- model call: question -> SQL --------------------------------------
   emit('generating_sql')
   let rawSql: string
   try {
@@ -156,7 +195,7 @@ export async function runPipeline(
 
   if (/CANNOT_ANSWER/i.test(rawSql)) {
     emit('done', 'unanswerable')
-    return { ...empty, answer: NO_DATA_MESSAGE, unanswerable: true, noData: true }
+    return { ...empty, answer: UNANSWERABLE_MESSAGE, unanswerable: true }
   }
 
   const candidate = extractSql(rawSql)

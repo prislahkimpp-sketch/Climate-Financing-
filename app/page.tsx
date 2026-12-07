@@ -1,14 +1,9 @@
-import { getBundle } from '@/lib/data/bundle'
+import path from 'path'
+import { DB_FILE } from '@/lib/db/client'
 import { ChatHome } from '@/components/chat/chat-home'
 
 export const dynamic = 'force-dynamic'
 
 export default function ChatPage() {
-  const bundle = getBundle()
-  const files = bundle.dataset.files.map((f) => ({
-    fileName: f.fileName,
-    rows: f.rows,
-    scrapedOn: f.scrapedOn,
-  }))
-  return <ChatHome files={files} />
+  return <ChatHome databaseFile={path.basename(DB_FILE)} />
 }

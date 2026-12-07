@@ -194,6 +194,12 @@ export function MessageView({ env, failed }: { env: ChatEnvelope; failed?: boole
   const colors = useChartColors()
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const provenance = env.meta.provenance
+  const source = provenance
+    ? provenance.sourceKind === 'sqlite'
+      ? `${provenance.rows} query row${provenance.rows === 1 ? '' : 's'} returned · SQLite: ${provenance.files.join(', ')}`
+      : `${provenance.rows} record${provenance.rows === 1 ? '' : 's'} · ${provenance.files.join(', ')}`
+    : null
 
   function plainText(): string {
     const parts = [env.text]
@@ -206,7 +212,7 @@ export function MessageView({ env, failed }: { env: ChatEnvelope; failed?: boole
         parts.push(`${b.title ?? 'Chart'}: ${b.data.map((d) => `${d.name}: ${d.value}`).join(', ')}`)
       }
     }
-    parts.push(`Source: ${env.meta.provenance.files.join(', ')} (${env.meta.provenance.rows} records)`)
+    if (source) parts.push(`Source: ${source}`)
     return parts.join('\n')
   }
 
@@ -274,9 +280,11 @@ export function MessageView({ env, failed }: { env: ChatEnvelope; failed?: boole
               <Share className="h-3.5 w-3.5" />
             </button>
             {env.meta.note && <span className="ml-1 text-[11px] italic text-muted-foreground">{env.meta.note}</span>}
-            <span className="ml-auto max-w-[55%] truncate text-[11px] text-muted-foreground">
-              {env.meta.provenance.rows} record{env.meta.provenance.rows === 1 ? '' : 's'} · {env.meta.provenance.files.join(', ')}
-            </span>
+            {source && (
+              <span className="ml-auto max-w-[55%] truncate text-[11px] text-muted-foreground" title={source}>
+                {source}
+              </span>
+            )}
           </div>
         </>
       )}

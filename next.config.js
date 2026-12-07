@@ -4,6 +4,9 @@ const nextConfig = {
   output: process.env.NEXT_OUTPUT_MODE,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  experimental: {
+    serverComponentsExternalPackages: ['node-sqlite3-wasm'],
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

@@ -17,12 +17,13 @@ export interface ChatProvenance {
   files: string[]
   rows: number
   scrapedOn: string[]
+  sourceKind?: 'sqlite'
 }
 
 export interface ChatMeta {
   mode: 'model' | 'rules'
   note?: string
-  provenance: ChatProvenance
+  provenance?: ChatProvenance
 }
 
 export interface ChatEnvelope {
