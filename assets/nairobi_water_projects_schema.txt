@@ -1,0 +1,76 @@
+======================================================================
+DATABASE SCHEMA: nairobi_water_projects.db
+TABLE: water_projects
+======================================================================
+
+COLUMN NAME                         TYPE            NULLS ALLOWED   SAMPLE VALUES
+----------------------------------------------------------------------------------------------------
+project_name                        TEXT            NO              Riruta Sewer Extension Works, Martin Luther Pry School Se...
+project_location                    TEXT            NO              Riruta, Martin Luther School, Nairobi, Kariakor Market, N...
+project_type                        TEXT            YES             Sewer Extension, Sewer Relief, Sewer Rehabilitation
+project_status                      TEXT            NO              Ongoing, Closed, Active
+allocated_amount                    TEXT            YES             150,000,000, 155,000,000, 16,810,000
+approved_amount                     TEXT            YES             15,000,000, 150,000,000, 50,000,000
+budget_amount                       REAL            YES             
+contract_amount                     REAL            YES             
+amount_disbursed                    REAL            YES             
+amount_spent                        REAL            YES             
+amount_paid                         REAL            YES             
+remaining_balance                   REAL            YES             
+funding_source                      TEXT            YES             World Bank/IDA, World Bank
+financial_year                      REAL            YES             2008.0, 2013.0, 2004.0
+contractor_name                     TEXT            YES             Athi Water Services Board
+contractor_id                       REAL            YES             
+tender_number                       REAL            YES             
+contract_award_date                 REAL            YES             
+contract_start_date                 REAL            YES             
+contract_end_date                   TEXT            YES             2019-12-31
+contract_status                     TEXT            YES             Closed, Active
+planned_completion                  REAL            YES             
+actual_completion                   TEXT            YES             2019-12-31, 12/31/2007 12:00:00 AM, 12/31/2019 12:00:00 AM
+completion_status                   TEXT            YES             Completed, Ongoing
+implementation_status               TEXT            YES             Done, Ongoing
+delay_days                          REAL            YES             0.0
+expected_completion_date            REAL            YES             
+actual_completion_date              TEXT            YES             2019-12-31
+water_source                        REAL            YES             
+water_capacity                      REAL            YES             
+water_production                    REAL            YES             
+households_targeted                 REAL            YES             
+households_reached                  REAL            YES             
+population_targeted                 REAL            YES             
+population_reached                  REAL            YES             
+water_access_status                 REAL            YES             
+water_quality_status                REAL            YES             
+women_beneficiaries                 REAL            YES             
+men_beneficiaries                   REAL            YES             
+girls_beneficiaries                 REAL            YES             
+boys_beneficiaries                  REAL            YES             
+female-headed_households            REAL            YES             
+vulnerable_groups_reached           REAL            YES             
+gender_impact                       REAL            YES             
+climate_risk                        TEXT            YES             Urban Flooding/Sanitation, Drought/Flood
+climate-related_issue               TEXT            YES             Climate Adaptation, Climate Change Mitigation
+drought_exposure                    TEXT            YES             High
+flood_exposure                      TEXT            YES             High
+environmental_impact                TEXT            YES             High, Significant
+climate_resilience_measure          TEXT            YES             Infrastructure Resilience, Integrated Water Resource Mgt
+adaptation_measure                  TEXT            YES             Water systems upgrade, Climate Adaptation
+data_source_url                     TEXT            NO              https://www.nairobiwater.co.ke/index.php/en/projects, htt...
+date_scraped                        TEXT            NO              2026-08-31, 2026-09-07, 2026-09-14
+
+======================================================================
+REPRESENTATIVE ROWS (First 5)
+======================================================================
+
+                                           project_name              project_location         project_type project_status allocated_amount approved_amount  budget_amount  contract_amount  amount_disbursed  amount_spent  amount_paid  remaining_balance funding_source  financial_year contractor_name  contractor_id  tender_number  contract_award_date  contract_start_date contract_end_date contract_status  planned_completion actual_completion completion_status implementation_status  delay_days  expected_completion_date actual_completion_date  water_source  water_capacity  water_production  households_targeted  households_reached  population_targeted  population_reached  water_access_status  water_quality_status  women_beneficiaries  men_beneficiaries  girls_beneficiaries  boys_beneficiaries  female-headed_households  vulnerable_groups_reached  gender_impact climate_risk climate-related_issue drought_exposure flood_exposure environmental_impact climate_resilience_measure adaptation_measure                                      data_source_url date_scraped
+                           Riruta Sewer Extension Works                        Riruta      Sewer Extension        Ongoing              NaN             NaN            NaN              NaN               NaN           NaN          NaN                NaN            NaN             NaN             NaN            NaN            NaN                  NaN                  NaN               NaN             NaN                 NaN               NaN               NaN                   NaN         NaN                       NaN                    NaN           NaN             NaN               NaN                  NaN                 NaN                  NaN                 NaN                  NaN                   NaN                  NaN                NaN                  NaN                 NaN                       NaN                        NaN            NaN          NaN                   NaN              NaN            NaN                  NaN                        NaN                NaN https://www.nairobiwater.co.ke/index.php/en/projects   2026-08-31
+                  Martin Luther Pry School Sewer Relief Martin Luther School, Nairobi         Sewer Relief        Ongoing              NaN             NaN            NaN              NaN               NaN           NaN          NaN                NaN            NaN             NaN             NaN            NaN            NaN                  NaN                  NaN               NaN             NaN                 NaN               NaN               NaN                   NaN         NaN                       NaN                    NaN           NaN             NaN               NaN                  NaN                 NaN                  NaN                 NaN                  NaN                   NaN                  NaN                NaN                  NaN                 NaN                       NaN                        NaN            NaN          NaN                   NaN              NaN            NaN                  NaN                        NaN                NaN https://www.nairobiwater.co.ke/index.php/en/projects   2026-08-31
+Sewer Rehabilitation along Moi Lane and Kariakor Market      Kariakor Market, Nairobi Sewer Rehabilitation        Ongoing              NaN             NaN            NaN              NaN               NaN           NaN          NaN                NaN            NaN             NaN             NaN            NaN            NaN                  NaN                  NaN               NaN             NaN                 NaN               NaN               NaN                   NaN         NaN                       NaN                    NaN           NaN             NaN               NaN                  NaN                 NaN                  NaN                 NaN                  NaN                   NaN                  NaN                NaN                  NaN                 NaN                       NaN                        NaN            NaN          NaN                   NaN              NaN            NaN                  NaN                        NaN                NaN https://www.nairobiwater.co.ke/index.php/en/projects   2026-08-31
+    Donholm – Savannah Sewer Rehabilitation and Upgrade              Donholm, Nairobi        Sewer Upgrade        Ongoing              NaN             NaN            NaN              NaN               NaN           NaN          NaN                NaN            NaN             NaN             NaN            NaN            NaN                  NaN                  NaN               NaN             NaN                 NaN               NaN               NaN                   NaN         NaN                       NaN                    NaN           NaN             NaN               NaN                  NaN                 NaN                  NaN                 NaN                  NaN                   NaN                  NaN                NaN                  NaN                 NaN                       NaN                        NaN            NaN          NaN                   NaN              NaN            NaN                  NaN                        NaN                NaN https://www.nairobiwater.co.ke/index.php/en/projects   2026-08-31
+                              Mihang’o Underground Tank              Mihango, Nairobi           Water Tank        Ongoing              NaN             NaN            NaN              NaN               NaN           NaN          NaN                NaN            NaN             NaN             NaN            NaN            NaN                  NaN                  NaN               NaN             NaN                 NaN               NaN               NaN                   NaN         NaN                       NaN                    NaN           NaN             NaN               NaN                  NaN                 NaN                  NaN                 NaN                  NaN                   NaN                  NaN                NaN                  NaN                 NaN                       NaN                        NaN            NaN          NaN                   NaN              NaN            NaN                  NaN                        NaN                NaN https://www.nairobiwater.co.ke/index.php/en/projects   2026-08-31
+
+======================================================================
+Total Records: 65
+Total Columns: 53
+======================================================================
